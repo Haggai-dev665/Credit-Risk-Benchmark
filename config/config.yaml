@@ -1,0 +1,74 @@
+# Credit Risk Prediction Configuration
+
+# Dataset Configuration
+dataset:
+  name: "credit-risk-benchmark-dataset"
+  kaggle_dataset: "adilshamim8/credit-risk-benchmark-dataset"
+  target_column: "SeriousDlqin2yrs"  # Target variable for 2-year delinquency
+  test_size: 0.2
+  random_state: 42
+  validation_size: 0.2
+
+# Data Paths
+paths:
+  raw_data: "data/raw/"
+  processed_data: "data/processed/"
+  external_data: "data/external/"
+  models: "models/"
+  reports: "reports/"
+  figures: "reports/figures/"
+  metrics: "reports/metrics/"
+
+# AutoML Configuration
+automl:
+  # Time budget for AutoML training (in seconds)
+  time_budget: 3600  # 1 hour
+  
+  # Algorithms to include
+  algorithms:
+    - "auto-sklearn"
+    - "flaml"
+    - "h2o"
+    - "lightgbm"
+    - "xgboost"
+  
+  # Evaluation metrics
+  primary_metric: "roc_auc"
+  additional_metrics:
+    - "accuracy"
+    - "precision"
+    - "recall"
+    - "f1"
+    - "log_loss"
+
+# Feature Engineering
+features:
+  # Handle missing values
+  missing_value_strategy: "median"  # or "mean", "mode", "drop"
+  
+  # Feature scaling
+  scaling_method: "standard"  # or "minmax", "robust", "none"
+  
+  # Feature selection
+  feature_selection: true
+  max_features: 50
+  
+  # Categorical encoding
+  categorical_encoding: "target"  # or "onehot", "ordinal"
+
+# Model Training
+training:
+  cross_validation: 5
+  early_stopping: true
+  ensemble_size: 10
+  
+# Interpretability
+interpretability:
+  enable_shap: true
+  enable_lime: true
+  feature_importance: true
+  
+# Logging
+logging:
+  level: "INFO"
+  log_file: "reports/training.log"
